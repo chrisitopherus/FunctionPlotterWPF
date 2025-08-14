@@ -1,0 +1,118 @@
+﻿<UserControl x:Class="UtilityControls.ColorPicker.CustomColorPicker"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:UtilityControls.ColorPicker"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <UserControl.Resources>
+        <Style x:Key="ColorSideText" TargetType="TextBlock">
+            <Setter Property="HorizontalAlignment" Value="Center" />
+        </Style>
+        <Style x:Key="ChangeBtnStyle" TargetType="Button">
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}">
+                            <ContentPresenter x:Name="contentPresenter"
+                                      Content="{TemplateBinding Content}"
+                                      ContentTemplate="{TemplateBinding ContentTemplate}"
+                                      HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                      VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                      Margin="{TemplateBinding Padding}" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Opacity" Value="0.95" />
+                    <Setter Property="Cursor" Value="Hand" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="25" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="25" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Row="0"
+                       Grid.Column="0"
+                       Style="{StaticResource ColorSideText}">
+                R:
+            </TextBlock>
+            <Slider Grid.Row="0" Grid.Column="1" Value="{Binding ViewModel.R, Mode=TwoWay, RelativeSource={RelativeSource AncestorType=UserControl}}" Minimum="0" Maximum="255" />
+            <TextBlock Grid.Row="0"
+                       Grid.Column="2"
+                       Text="{Binding ViewModel.R, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                       Style="{StaticResource ColorSideText}"/>
+        </Grid>
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="25" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="25" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Row="0"
+                       Grid.Column="0"
+                       Style="{StaticResource ColorSideText}">
+                G:
+            </TextBlock>
+            <Slider Grid.Row="0"
+                    Grid.Column="1"
+                    Value="{Binding ViewModel.G, Mode=TwoWay, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                    Minimum="0"
+                    Maximum="255" />
+            <TextBlock Grid.Row="0"
+                       Grid.Column="2"
+                       Text="{Binding ViewModel.G, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                       Style="{StaticResource ColorSideText}"/>
+        </Grid>
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="25" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="25" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Row="0"
+                       Grid.Column="0"
+                       Style="{StaticResource ColorSideText}">
+                B:
+            </TextBlock>
+            <Slider Grid.Row="0"
+                    Grid.Column="1"
+                    Value="{Binding ViewModel.B, Mode=TwoWay, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                    Minimum="0"
+                    Maximum="255" />
+            <TextBlock Grid.Row="0"
+                       Grid.Column="2"
+                       Text="{Binding ViewModel.B, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                       Style="{StaticResource ColorSideText}"/>
+        </Grid>
+        <WrapPanel Grid.Row="3"
+                   HorizontalAlignment="Center"
+                   Margin="0, 5">
+            <Rectangle 
+                   Width="50"
+                   Height="50"
+                Margin="0, 0, 5, 0"
+                   Fill="{Binding ViewModel.PreviewColor, RelativeSource={RelativeSource AncestorType=UserControl}}"/>
+            <Button Click="ChangeColorHandler"
+                    Style="{StaticResource ChangeBtnStyle}"
+                    Background="{Binding ChangeButtonColor, RelativeSource={RelativeSource AncestorType=UserControl}}">
+                Change
+            </Button>
+        </WrapPanel>
+    </Grid>
+</UserControl>

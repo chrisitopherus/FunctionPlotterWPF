@@ -1,0 +1,134 @@
+﻿<UserControl x:Class="Hausuebung3.View.UserControls.AxisSettingsControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:converter="clr-namespace:Hausuebung3.View.ValueConverters"
+             xmlns:settings="clr-namespace:Hausuebung3.Model.Settings"
+             xmlns:utilityControls="clr-namespace:UtilityControls.ColorPicker;assembly=UtilityControls"
+             d:DataContext="{d:DesignInstance Type=settings:AxisSettings}"
+             xmlns:local="clr-namespace:Hausuebung3.View.UserControls"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="200">
+    <UserControl.Resources>
+        <converter:DoubleToStringConverter x:Key="double"/>
+        <Style x:Key="CheckBoxStyle" TargetType="CheckBox">
+            <Setter Property="Margin" Value="0,0,10,5"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+    </UserControl.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <TextBlock Grid.Row="0"
+                   Grid.Column="0"
+                   Text="Visible:"
+                   Style="{StaticResource SettingsTextBlock}"/>
+        <CheckBox Grid.Row="0"
+                  Grid.Column="1"
+                  IsChecked="{Binding Visibility, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                  Style="{StaticResource CheckBoxStyle}"/>
+
+        <TextBlock Grid.Row="1"
+                   Grid.Column="0"
+                   Text="Min:"
+                   Style="{StaticResource SettingsTextBlock}"/>
+        <TextBox Grid.Row="1"
+                 Grid.Column="1"
+                 Text="{Binding LowerLimit, Mode=TwoWay, Converter={StaticResource double}}"
+                 IsReadOnly="{Binding IsRangeReadOnly, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                 Style="{StaticResource SettingsInput}"/>
+
+        <TextBlock Grid.Row="2"
+                   Grid.Column="0"
+                   Text="Max:"
+                   Style="{StaticResource SettingsTextBlock}"/>
+        <TextBox Grid.Row="2"
+                 Grid.Column="1"
+                 Text="{Binding UpperLimit, Mode=TwoWay, Converter={StaticResource double}}"
+                 IsReadOnly="{Binding IsRangeReadOnly, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                 Style="{StaticResource SettingsInput}"/>
+
+        <TextBlock Grid.Row="3"
+                   Grid.Column="0"
+                   Text="Color:"
+                   Style="{StaticResource SettingsTextBlock}"/>
+        <utilityControls:CustomColorPicker Grid.Row="3"
+                                           Grid.Column="1"
+                                           ChangeButtonColor="{StaticResource HighlightColor}"
+                                           SelectedColor="{Binding Color, Mode=TwoWay}"
+                                           Margin="0, 10"/>
+
+        <TextBlock Grid.Row="4"
+                   Grid.Column="0"
+                   Text="Grid:"
+                   FontWeight="Bold"
+                   Margin="0, 10, 0, 0"/>
+        <Grid Grid.Row="5"
+              Grid.Column="0"
+              Grid.ColumnSpan="2"
+              Margin="5"
+              DataContext="{Binding Grid}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Grid.Row="0"
+                       Grid.Column="0"
+                       Text="Visible:"
+                       Style="{StaticResource SettingsTextBlock}"/>
+            <CheckBox Grid.Row="0"
+                      Grid.Column="1"
+                      IsChecked="{Binding Visibility, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                      Style="{StaticResource CheckBoxStyle}"/>
+
+            <TextBlock Grid.Row="1"
+                       Grid.Column="0"
+                       Text="Steps:"
+                       Style="{StaticResource SettingsTextBlock}"/>
+            <TextBox Grid.Row="1"
+                     Grid.Column="1"
+                     Text="{Binding Interval, Mode=TwoWay, Converter={StaticResource double}}"
+                     Style="{StaticResource SettingsInput}"/>
+
+            <TextBlock Grid.Row="2"
+                       Grid.Column="0"
+                       Text="Width:"
+                       Style="{StaticResource SettingsTextBlock}"/>
+            <TextBox Grid.Row="2"
+                     Grid.Column="1"
+                     Text="{Binding LineWidth, Mode=TwoWay, Converter={StaticResource double}}"
+                     Style="{StaticResource SettingsInput}"/>
+
+            <TextBlock Grid.Row="3"
+                       Grid.Column="0"
+                       Text="Color:"
+                       Style="{StaticResource SettingsTextBlock}"/>
+            <utilityControls:CustomColorPicker Grid.Row="3"
+                                               Grid.Column="1"
+                                               ChangeButtonColor="{StaticResource HighlightColor}"
+                                               SelectedColor="{Binding Color, Mode=TwoWay}"
+                                               Margin="0, 10"/>
+        </Grid>
+    </Grid>
+</UserControl>
